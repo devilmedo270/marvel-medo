@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>MCU Cinematic Hub 🍿</title>
+  
+  <!-- Sharp Brush Fonts & Cinematic Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Rock+Salt&family=Bebas+Neue&family=Oswald:wght@500;700;900&family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --marvel-red: #e50914;
+      --marvel-red-dark: #b80710;
+      --marvel-red-glow: rgba(229, 9, 20, 0.7);
+      --bg-dark: #05070d;
+      --card-bg: rgba(15, 20, 32, 0.85);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent-gold: #fbbf24;
+      --accent-blue: #38bdf8;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      color: var(--text-main);
+      background-color: var(--bg-dark);
+      font-family: 'Montserrat', sans-serif;
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+
+    /* Hero Header with High-Res HD Backdrop & Seamless Gradient Fade */
+    .hero-header {
+      position: relative;
+      width: 100%;
+      height: 420px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px 20px;
+      background-color: #0b0f19;
+      background-image: url('https://images.unsplash.com/photo-1635863138275-d9b33299680b?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center 25%;
+    }
+
+    /* Multi-layered Smooth Fade to Deep Darkness */
+    .hero-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(5, 7, 13, 0.2) 0%,
+        rgba(5, 7, 13, 0.5) 40%,
+        rgba(5, 7, 13, 0.9) 75%,
+        var(--bg-dark) 100%
+      );
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .marvel-logo {
+      font-family: 'Bebas Neue', cursive;
+      background: var(--marvel-red);
+      color: #fff;
+      font-size: 3rem;
+      padding: 2px 16px;
+      letter-spacing: 3px;
+      line-height: 1;
+      border-radius: 3px;
+      box-shadow: 0 0 30px var(--marvel-red-glow);
+      text-transform: uppercase;
+    }
+
+    /* Aggressive Sharp Brush Style applied to Primary Brand Heading */
+    .brand-title {
+      font-family: 'Permanent Marker', cursive;
+      font-size: 2.2rem;
+      letter-spacing: 3px;
+      color: #fff;
+      text-transform: uppercase;
+      text-shadow: 0 4px 15px rgba(229, 9, 20, 0.6), 0 2px 5px rgba(0,0,0,0.9);
+      transform: rotate(-1deg);
+    }
+
+    .progress-pill {
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--accent-blue);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+    }
+
+    .progress-bar-mini {
+      width: 70px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+      overflow: hidden;
+      display: inline-block;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent-blue);
+      width: 0%;
+      transition: width 0.3s ease;
+      box-shadow: 0 0 10px var(--accent-blue);
+    }
+
+    .hero-subtitle {
+      font-family: 'Permanent Marker', cursive;
+      font-size: 1.15rem;
+      color: #e2e8f0;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.9;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+    }
+
+    /* Container & Navigation */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    .filter-bar {
+      display: flex;
+      background: rgba(15, 20, 32, 0.95);
+      padding: 6px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      margin-bottom: 32px;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 14px 18px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'Permanent Marker', cursive;
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      background: var(--marvel-red);
+      color: #fff;
+      box-shadow: 0 4px 20px var(--marvel-red-glow);
+      transform: translateY(-1px);
+    }
+
+    /* Section Groups */
+    .group-section {
+      margin-bottom: 40px;
+    }
+
+    /* Brush Font Headings for Group Titles */
+    .group-title {
+      font-family: 'Permanent Marker', cursive;
+      font-size: 2.2rem;
+      letter-spacing: 2px;
+      color: #fff;
+      margin-bottom: 20px;
+      padding-left: 14px;
+      border-left: 6px solid var(--marvel-red);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-transform: uppercase;
+      text-shadow: 0 3px 10px rgba(0,0,0,0.8);
+    }
+
+    .group-count {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+
+    /* Movie Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 540px) {
+      .cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+    }
+
+    @media (min-width: 800px) {
+      .cards-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 22px;
+      }
+    }
+
+    @media (min-width: 1100px) {
+      .cards-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 24px;
+      }
+    }
+
+    /* Card Design */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:active {
+      transform: scale(0.97);
+    }
+
+    @media (hover: hover) {
+      .card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(229, 9, 20, 0.6);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.8);
+      }
+    }
+
+    .poster-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      background: #090d16;
+      overflow: hidden;
+    }
+
+    .poster-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: filter 0.3s ease, transform 0.3s ease;
+    }
+
+    .card-badges {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .badge {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .badge-must { background: rgba(229, 9, 20, 0.9); color: #fff; }
+    .badge-mid { background: rgba(245, 158, 11, 0.9); color: #000; }
+    .badge-skip { background: rgba(100, 116, 139, 0.9); color: #fff; }
+    .badge-type { background: rgba(0, 0, 0, 0.8); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.2); }
+
+    .card-info {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      line-height: 1.25;
+      color: #f8fafc;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.5em;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .chrono-no {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .check-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: transparent;
+    }
+
+    /* Watched State */
+    .card.watched {
+      border-color: rgba(34, 197, 94, 0.4);
+      background: rgba(10, 15, 25, 0.7);
+    }
+
+    .card.watched .poster-img {
+      filter: grayscale(80%) brightness(0.5);
+    }
+
+    .card.watched .card-title {
+      color: #64748b;
+      text-decoration: line-through;
+    }
+
+    .card.watched .check-icon {
+      background: #22c55e;
+      border-color: #22c55e;
+      color: #fff;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Header -->
+  <header class="hero-header">
+    <div class="hero-content">
+      <div class="hero-top-row">
+        <div class="brand-box">
+          <span class="marvel-logo">MARVEL</span>
+          <span class="brand-title">CINEMATIC HUB</span>
+        </div>
+        <div class="progress-pill">
+          <div class="progress-bar-mini"><div class="progress-fill" id="p-fill"></div></div>
+          <span id="p-text">0 / 0</span>
+        </div>
+      </div>
+      <div class="hero-subtitle">OFFICIAL MCU WATCHING ORDER & TRACKER</div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- View Switcher Tabs -->
+    <div class="filter-bar">
+      <button class="tab-btn active" id="tab-phase" onclick="switchView('phase')">BY PHASES</button>
+      <button class="tab-btn" id="tab-chrono" onclick="switchView('chrono')">CHRONOLOGICAL ORDER ⏳</button>
+    </div>
+
+    <!-- Main Dynamic Content -->
+    <div id="mcu-container"></div>
+  </div>
+
+  <script>
+    const mcuData = [
+      {"id": 1, "title": "Iron Man", "phase": "Phase 1", "chronoOrder": 3, "type": "Film", "p": 3, "poster": "https://cdn.marvel.com/content/1x/ironman_lob_crd_01_3.webp"},
+      {"id": 2, "title": "The Incredible Hulk", "phase": "Phase 1", "chronoOrder": 5, "type": "Film", "p": 2, "poster": "https://cdn.marvel.com/content/1x/theincrediblehulk_lob_crd_03.webp"},
+      {"id": 3, "title": "Iron Man 2", "phase": "Phase 1", "chronoOrder": 4, "type": "Film", "p": 3, "poster": "https://cdn.marvel.com/content/1x/ironman2_lob_crd_01_3.webp"},
+      {"id": 4, "title": "Thor", "phase": "Phase 1", "chronoOrder": 6, "type": "Film", "p": 3, "poster": "https://cdn.marvel.com/content/1x/thor_lob_crd_01.webp"},
+      {"id": 5, "title": "Captain America: The First Avenger", "phase": "Phase 1", "chronoOrder": 1, "type": "Film", "p": 1, "poster": "https://cdn.marvel.com/content/1x/captainamerica_lob_crd_01.webp"},
+      {"id": 6, "title": "The Avengers", "phase": "Phase 1", "chronoOrder": 7, "type": "Film", "p": 3, "poster": "https://cdn.marvel.com/content/1x/theavengers_lob_crd_03.webp"},
+      {"id": 7, "title": "Iron Man 3", "phase": "Phase 2", "chronoOrder": 9, "type": "Film", "p": 3, "poster": "https://cdn.marvel.com/content/1x/ironman3_lob_crd_01_10.webp"},
+      {"id": 8, "title": "Thor: The Dark World", "phase": "Phase 2", "chronoOrder": 8, "type": "Film", "p": 3, "poster": "https://cdn.marvel.com/content/1x/thorthedarkworld_lob_crd_02_1.webp"},
+      {"id": 9, "title": "Captain America: The Winter Soldier", "phase": "Phase 2", "chronoOrder": 10, "type": "Film", "p": 1, "poster": "https://cdn.marvel.com/content/1x/captainamericathewintersoldier_lob_crd_01_1.webp"},
+      {"id": 10, "title": "Guardians of the Galaxy", "phase": "Phase 2", "chronoOrder": 11, "type": "Film", "p": 2, "poster": "https://cdn.marvel.com/content/1x/guardiansofthegalaxy_lob_crd_03.webp"},
+      {"id": 11, "title": "Avengers: Age of Ultron", "phase": "Phase 2", "chronoOrder": 13, "type": "Film", "p": 3, "poster": "https://cdn.marvel.com/content/1x/avengersageofultron_lob_crd_03.webp"},
+      {"id": 12, "title": "Ant-Man", "phase": "Phase 2", "chronoOrder": 14, "type": "Film", "p": 2, "poster": "https://cdn.marvel.com/content/1x/ant-man_lob_crd_01_8.webp"},
+      {"id": 13, "title": "Captain America: Civil War", "phase": "Phase 3", "chronoOrder": 15, "type": "Film", "p": 3, "poster": "https://cdn.marvel.com/content/1x/captainamericacivilwar_lob_crd_01_9.webp"},
+      {"id": 14, "title": "Doctor Strange", "phase": "Phase 3", "chronoOrder": 19, "type": "Film", "p": 2, "poster": "https://cdn.marvel.com/content/1x/doctorstrange_lob_crd_01_6.webp"},
+      {"id": 15, "title": "Guardians of the Galaxy Vol. 2", "phase": "Phase 3", "chronoOrder": 12, "type": "Film", "p": 2, "poster": "https://cdn.marvel.com/content/1x/guardiansofthegalaxyvol.2_lob_crd_01.webp"},
+      {"id": 16, "title": "Spider-Man: Homecoming", "phase": "Phase 3", "chronoOrder": 18, "type": "Film", "p": 3, "poster": "https://cdn.marvel.com/content/1x/spider-manhomecoming_lob_crd_02.webp"},
+      {"id": 17, "title": "Thor: Ragnarok", "phase": "Phase 3", "chronoOrder": 20, "type": "Film", "p": 3, "poster": "https://cdn.marvel.com/content/1x/thorragnarok_lob_crd_03.webp"},
+      {"id": 18, "title": "Black Panther", "phase": "Phase 3", "chronoOrder": 17, "type": "Film", "p": 2, "poster": "https://cdn.marvel.com/content/1x/blackpanther_lob_crd_01_4.webp"},
+      {"id": 19, "title": "Avengers: Infinity War", "phase": "Phase 3", "chronoOrder": 22, "type": "Film", "p": 3, "poster": "https://cdn.marvel.com/content/1x/avengersinfinitywar_lob_crd_02_1.webp"},
+      {"id": 20, "title": "Ant-Man and the Wasp", "phase": "Phase 3", "chronoOrder": 21, "type": "Film", "p": 2, "poster": "https://cdn.marvel.com/content/1x/ant-manthewasp_lob_crd_01.webp"},
+      {"id": 21, "title": "Captain Marvel", "phase": "Phase 3", "chronoOrder": 2, "type": "Film", "p": 2, "poster": "https://cdn.marvel.com/content/1x/captainmarvel_lob_crd_06.webp"},
+      {"id": 22, "title": "Avengers: Endgame", "phase": "Phase 3", "chronoOrder": 23, "type": "Film", "p": 3, "poster": "https://cdn.marvel.com/content/1x/avengersendgame_lob_crd_05_2.webp"},
+      {"id": 23, "title": "Spider-Man: Far From Home", "phase": "Phase 3", "chronoOrder": 29, "type": "Film", "p": 2, "poster": "https://cdn.marvel.com/content/1x/spider-manfarfromhome_lob_crd_04_3.webp"},
+      {"id": 24, "title": "WandaVision", "phase": "Phase 4", "chronoOrder": 26, "type": "Series", "p": 2, "poster": "https://cdn.marvel.com/content/1x/wandavision_lob_crd_06.webp"},
+      {"id": 25, "title": "The Falcon and the Winter Soldier", "phase": "Phase 4", "chronoOrder": 28, "type": "Series", "p": 1, "poster": "https://cdn.marvel.com/content/1x/falcws_lob_crd_03.webp"},
+      {"id": 26, "title": "Loki (Season 1)", "phase": "Phase 4", "chronoOrder": 24, "type": "Series", "p": 3, "poster": "https://cdn.marvel.com/content/1x/loki_lob_crd_04.webp"},
+      {"id": 27, "title": "Black Widow", "phase": "Phase 4", "chronoOrder": 16, "type": "Film", "p": 2, "poster": "https://cdn.marvel.com/content/1x/blackwidow_lob_crd_06.webp"},
+      {"id": 28, "title": "What If...? (Season 1)", "phase": "Phase 4", "chronoOrder": 25, "type": "Animation", "p": 2, "poster": "https://cdn.marvel.com/content/1x/whatif_lob_crd_01.webp"},
+      {"id": 29, "title": "Shang-Chi and the Legend of the Ten Rings", "phase": "Phase 4", "chronoOrder": 27, "type": "Film", "p": 2, "poster": "https://cdn.marvel.com/content/1x/shangchi_lob_crd_07.webp"},
+      {"id": 30, "title": "Eternals", "phase": "Phase 4", "chronoOrder": 30, "type": "Film", "p": 2, "poster": "https://cdn.marvel.com/content/1x/eternals_lob_crd_06.webp"},
+      {"id": 31, "title": "Hawkeye", "phase": "Phase 4", "chronoOrder": 33, "type": "Series", "p": 2, "poster": "https://cdn.marvel.com/content/1x/hawkeye_lob_crd_04.webp"},
+      {"id": 32, "title": "Spider-Man: No Way Home", "phase": "Phase 4", "chronoOrder": 31, "type": "Film", "p": 3, "poster": "https://cdn.marvel.com/content/1x/spider-mannowayhome_lob_crd_03.webp"},
+      {"id": 33, "title": "Moon Knight", "phase": "Phase 4", "chronoOrder": 34, "type": "Series", "p": 2, "poster": "https://cdn.marvel.com/content/1x/moonknight_lob_crd_05.webp"},
+      {"id": 34, "title": "Doctor Strange in the Multiverse of Madness", "phase": "Phase 4", "chronoOrder": 32, "type": "Film", "p": 2, "poster": "https://cdn.marvel.com/content/1x/doctorstrangeinthemultiverseofmadness_lob_crd_02_3.webp"},
+      {"id": 35, "title": "Ms. Marvel", "phase": "Phase 4", "chronoOrder": 38, "type": "Series", "p": 2, "poster": "https://cdn.marvel.com/content/1x/msmarvel_lob_crd_04.webp"},
+      {"id": 36, "title": "Thor: Love and Thunder", "phase": "Phase 4", "chronoOrder": 39, "type": "Film", "p": 3, "poster": "https://cdn.marvel.com/content/1x/thorloveandthunder_lob_crd_04.webp"},
+      {"id": 37, "title": "She-Hulk: Attorney at Law", "phase": "Phase 4", "chronoOrder": 37, "type": "Series", "p": 2, "poster": "https://cdn.marvel.com/content/1x/shehulk_lob_crd_04.webp"},
+      {"id": 38, "title": "Werewolf by Night", "phase": "Phase 4", "chronoOrder": 40, "type": "Special", "p": 2, "poster": "https://cdn.marvel.com/content/1x/werewolfbynight_lob_crd_01.webp"},
+      {"id": 39, "title": "Black Panther: Wakanda Forever", "phase": "Phase 4", "chronoOrder": 35, "type": "Film", "p": 2, "poster": "https://cdn.marvel.com/content/1x/blackpantherwakandaforever_lob_crd_06.webp"},
+      {"id": 40, "title": "The Guardians of the Galaxy Holiday Special", "phase": "Phase 4", "chronoOrder": 41, "type": "Special", "p": 2, "poster": "https://cdn.marvel.com/content/1x/theguardiansofthegalaxyholidayspecial_lob_crd_02.webp"},
+      {"id": 41, "title": "Ant-Man and the Wasp: Quantumania", "phase": "Phase 5", "chronoOrder": 42, "type": "Film", "p": 2, "poster": "https://cdn.marvel.com/content/1x/antmanandthewaspquantumania_lob_crd_03.webp"},
+      {"id": 42, "title": "Guardians of the Galaxy Vol. 3", "phase": "Phase 5", "chronoOrder": 43, "type": "Film", "p": 3, "poster": "https://cdn.marvel.com/content/1x/guardiansofthegalaxyvolume3_lob_crd_03.webp"},
+      {"id": 43, "title": "Secret Invasion", "phase": "Phase 5", "chronoOrder": 44, "type": "Series", "p": 2, "poster": "https://cdn.marvel.com/content/1x/secretinvasion_lob_crd_04.webp"},
+      {"id": 44, "title": "Loki (Season 2)", "phase": "Phase 5", "chronoOrder": 46, "type": "Series", "p": 3, "poster": "https://cdn.marvel.com/content/1x/lokis2_lob_crd_04.webp"},
+      {"id": 45, "title": "The Marvels", "phase": "Phase 5", "chronoOrder": 45, "type": "Film", "p": 2, "poster": "https://cdn.marvel.com/content/1x/themarvels_lob_crd_05.webp"},
+      {"id": 46, "title": "What If...? (Season 2)", "phase": "Phase 5", "chronoOrder": 47, "type": "Animation", "p": 2, "poster": "https://cdn.marvel.com/content/1x/whatifs2_lob_crd_02.webp"},
+      {"id": 47, "title": "Echo", "phase": "Phase 5", "chronoOrder": 36, "type": "Series", "p": 2, "poster": "https://cdn.marvel.com/content/1x/echo_lob_crd_02.webp"},
+      {"id": 48, "title": "Deadpool & Wolverine", "phase": "Phase 5", "chronoOrder": 48, "type": "Film", "p": 3, "poster": "https://cdn.marvel.com/content/1x/deadpoolandwolverine_lob_crd_03.webp"},
+      {"id": 49, "title": "Agatha All Along", "phase": "Phase 5", "chronoOrder": 49, "type": "Series", "p": 2, "poster": "https://cdn.marvel.com/content/1x/agathaallalong_lob_crd_02.webp"},
+      {"id": 50, "title": "Captain America: Brave New World", "phase": "Phase 5", "chronoOrder": 51, "type": "Film", "p": 1, "poster": "https://cdn.marvel.com/content/1x/captainamericabravenewworld_lob_crd_05.webp"},
+      {"id": 51, "title": "Daredevil: Born Again", "phase": "Phase 5", "chronoOrder": 50, "type": "Series", "p": 3, "poster": "https://cdn.marvel.com/content/1x/daredevilbornagain_lob_crd_03.webp"},
+      {"id": 52, "title": "Thunderbolts*", "phase": "Phase 5", "chronoOrder": 52, "type": "Film", "p": 2, "poster": "https://cdn.marvel.com/content/1x/thenewavengers_lob_crd_01.webp"},
+      {"id": 53, "title": "Ironheart", "phase": "Phase 5", "chronoOrder": 53, "type": "Series", "p": 2, "poster": "https://cdn.marvel.com/content/1x/ironheart_lob_crd_04.webp"},
+      {"id": 54, "title": "The Fantastic Four: First Steps", "phase": "Phase 6", "chronoOrder": 54, "type": "Film", "p": 3, "poster": "https://cdn.marvel.com/content/1x/thefantasticfourfirststeps_lob_crd_03.webp"},
+      {"id": 55, "title": "Blade", "phase": "Phase 6", "chronoOrder": 55, "type": "Film", "p": 2, "poster": "https://cdn.marvel.com/content/1x/blade_lob_crd_01.webp"},
+      {"id": 56, "title": "Avengers: Doomsday", "phase": "Phase 6", "chronoOrder": 56, "type": "Film", "p": 3, "poster": "https://cdn.marvel.com/content/1x/avengersdoomsday_lob_crd_03.webp"},
+      {"id": 57, "title": "Spider-Man 4", "phase": "Phase 6", "chronoOrder": 57, "type": "Film", "p": 3, "poster": "https://cdn.marvel.com/content/1x/spidermanbrandnewday_lob_crd_02.webp"},
+      {"id": 58, "title": "Avengers: Secret Wars", "phase": "Phase 6", "chronoOrder": 58, "type": "Film", "p": 3, "poster": "https://cdn.marvel.com/content/1x/avengerssecretwars_lob_crd_02.webp"},
+      {"id": 59, "title": "X-Men '97", "phase": "Upcoming / Other", "chronoOrder": 61, "type": "Animation", "p": 3, "poster": "https://cdn.marvel.com/content/1x/xmen97_lob_crd_02.webp"},
+      {"id": 60, "title": "Vision Quest", "phase": "Upcoming / Other", "chronoOrder": 63, "type": "Series", "p": 2, "poster": "https://cdn.marvel.com/content/1x/visionquest_lob_crd_01.webp"},
+      {"id": 61, "title": "Wonder Man", "phase": "Upcoming / Other", "chronoOrder": 64, "type": "Series", "p": 2, "poster": "https://cdn.marvel.com/content/1x/wonderman_lob_crd_03.webp"},
+      {"id": 62, "title": "Your Friendly Neighborhood Spider-Man", "phase": "Upcoming / Other", "chronoOrder": 60, "type": "Animation", "p": 2, "poster": "https://cdn.marvel.com/content/1x/yourfriendlyneighborhoodspiderman_lob_crd_03_0.webp"},
+      {"id": 63, "title": "Marvel Zombies", "phase": "Upcoming / Other", "chronoOrder": 62, "type": "Animation", "p": 2, "poster": "https://cdn.marvel.com/content/1x/marvelzombies_lob_crd_03.webp"},
+      {"id": 64, "title": "Eyes of Wakanda", "phase": "Upcoming / Other", "chronoOrder": 59, "type": "Animation", "p": 2, "poster": "https://cdn.marvel.com/content/1x/eyesofwakanda_lob_crd_02.webp"}
+    ];
+
+    let watchedList = JSON.parse(localStorage.getItem('mcu_watched_v5')) || [];
+    let currentMode = 'phase';
+
+    function saveState() {
+      localStorage.setItem('mcu_watched_v5', JSON.stringify(watchedList));
+      updateProgress();
+    }
+
+    function toggleWatch(id, cardElement) {
+      if (watchedList.includes(id)) {
+        watchedList = watchedList.filter(item => item !== id);
+        cardElement.classList.remove('watched');
+      } else {
+        watchedList.push(id);
+        cardElement.classList.add('watched');
+      }
+      saveState();
+    }
+
+    function switchView(mode) {
+      currentMode = mode;
+      document.getElementById('tab-phase').classList.toggle('active', mode === 'phase');
+      document.getElementById('tab-chrono').classList.toggle('active', mode === 'chrono');
+      renderApp();
+    }
+
+    function updateProgress() {
+      const total = mcuData.length;
+      const count = watchedList.length;
+      const pct = Math.round((count / total) * 100) || 0;
+      document.getElementById('p-text').innerText = `${count} / ${total} (${pct}%)`;
+      document.getElementById('p-fill').style.width = `${pct}%`;
+    }
+
+    function getBadge(p) {
+      if (p === 3) return `<span class="badge badge-must">CORE</span>`;
+      if (p === 2) return `<span class="badge badge-mid">MID</span>`;
+      return `<span class="badge badge-skip">SIDE</span>`;
+    }
+
+    function renderApp() {
+      const container = document.getElementById('mcu-container');
+      container.innerHTML = '';
+
+      if (currentMode === 'phase') {
+        const phases = [...new Set(mcuData.map(item => item.phase))];
+        phases.forEach(phaseName => {
+          const groupItems = mcuData.filter(item => item.phase === phaseName);
+          renderGroup(container, phaseName, groupItems);
+        });
+      } else {
+        const sortedItems = [...mcuData].sort((a, b) => a.chronoOrder - b.chronoOrder);
+        renderGroup(container, "CHRONOLOGICAL TIMELINE", sortedItems);
+      }
+    }
+
+    function renderGroup(parent, title, items) {
+      const section = document.createElement('div');
+      section.className = 'group-section';
+      
+      const groupHeader = document.createElement('div');
+      groupHeader.className = 'group-title';
+      groupHeader.innerHTML = `<span>${title}</span> <span class="group-count">${items.length} TITLES</span>`;
+      section.appendChild(groupHeader);
+
+      const grid = document.createElement('div');
+      grid.className = 'cards-grid';
+
+      items.forEach(item => {
+        const isWatched = watchedList.includes(item.id);
+        const card = document.createElement('div');
+        card.className = `card ${isWatched ? 'watched' : ''}`;
+        card.onclick = () => toggleWatch(item.id, card);
+
+        card.innerHTML = `
+          <div class="poster-wrapper">
+            <div class="card-badges">
+              ${getBadge(item.p)}
+              <span class="badge badge-type">${item.type}</span>
+            </div>
+            <img class="poster-img" src="${item.poster}" alt="${item.title}" loading="lazy" />
+          </div>
+          <div class="card-info">
+            <div class="card-title">${item.title}</div>
+            <div class="card-meta">
+              <span class="chrono-no">#${item.chronoOrder}</span>
+              <div class="check-icon">✓</div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      section.appendChild(grid);
+      parent.appendChild(section);
+    }
+
+    renderApp();
+    updateProgress();
+  </script>
+</body>
+</html>
